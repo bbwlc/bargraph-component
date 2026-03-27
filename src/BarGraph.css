@@ -1,0 +1,54 @@
+.bargraph {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px;
+  height: 260px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.bargraph__bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.bargraph__bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: bargraph-grow var(--bar-duration, 800ms) ease-out forwards;
+  height: 0;
+}
+
+@keyframes bargraph-grow {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--bar-height);
+  }
+}
+
+.bargraph__value {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.bargraph__label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.bargraph__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
